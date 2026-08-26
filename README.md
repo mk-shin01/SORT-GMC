@@ -1,14 +1,16 @@
 # SORT+GMC
 
-**이동 카메라 환경에서의 온라인 Optical Flow 기반 다중 객체 추적에 대한 연구**
+## 2026-1 KHU Graduation Project
 
-Online Optical Flow-based Global Motion Compensation for Multi-Object Tracking in Moving Camera Environments
+**Online Optical Flow-based Global Motion Compensation for Multi-Object Tracking in Moving Camera Environments**
+
+- [Final Report Paper (PDF)](docs/2026-1_졸업프로젝트_최종보고서_신민기.pdf)
 
 ---
 
 ## Overview
 
-SORT+GMC는 경량 트래커 SORT에 온라인 Optical Flow 기반 카메라 모션 보상(GMC)을 통합한 다중 객체 추적 프레임워크입니다. 사전 계산 파일이나 카메라 캘리브레이션 없이 매 프레임 실시간으로 카메라 모션을 추정하며, 프레임율 변화에 구조적으로 강건합니다.
+SORT+GMC is a multi-object tracking framework that integrates online optical flow-based camera motion compensation (GMC) into the lightweight SORT tracker. It estimates camera motion in real time on every frame without precomputed files or camera calibration, and is structurally robust to frame rate changes.
 
 ## Architecture
 
@@ -19,11 +21,11 @@ Input Detections → GMC Module (C1, C3) → Kalman Filter (C2) → Data Associa
 
 | # | Contribution | Level | Description |
 |---|---|---|---|
-| C1 | Adaptive Masking | Background | tracked bbox 영역 제외 후 배경 keypoint만으로 GMC 추정 |
-| C2 | Adaptive Kalman Q | Background | 카메라 모션 크기에 비례하여 process noise 적응 조절 |
-| C3 | RANSAC Inlier Weighting | Background | inlier 비율로 affine 행렬 신뢰도 가중 |
-| C4 | Adaptive IoU Threshold | Foreground | 트랙 속도/크기 기반 per-tracklet 매칭 임계값 |
-| C5 | GMC-Warped Temporal IoU | Foreground | GMC 보정된 과거 bbox 이력과 현재 IoU 혼합 매칭 |
+| C1 | Adaptive Masking | Background | Exclude tracked bbox regions to estimate GMC from background keypoints only |
+| C2 | Adaptive Kalman Q | Background | Scale process noise proportionally to camera motion magnitude |
+| C3 | RANSAC Inlier Weighting | Background | Blend affine matrix with identity based on inlier ratio |
+| C4 | Adaptive IoU Threshold | Foreground | Per-tracklet matching threshold based on velocity and bbox size |
+| C5 | GMC-Warped Temporal IoU | Foreground | Blend current IoU with GMC-warped historical bbox IoU for matching |
 
 ## Structure
 
