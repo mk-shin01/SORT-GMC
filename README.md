@@ -5,6 +5,7 @@
 **Online Optical Flow-based Global Motion Compensation for Multi-Object Tracking in Moving Camera Environments**
 
 - [Final Report Paper (PDF)](docs/2026-1_졸업프로젝트_최종보고서_신민기.pdf)
+- [Final Presentation (PDF)](docs/2026-1_졸업프로젝트_최종발표_신민기.pdf)
 
 ---
 
